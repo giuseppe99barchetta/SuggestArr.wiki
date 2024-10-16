@@ -1,5 +1,3 @@
-# Configuration Guide
-
 This project uses Docker Compose for easy setup and configuration. Below is a guide on how to set up the necessary environment variables.
 
 ## Environment Variables
