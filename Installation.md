@@ -27,8 +27,6 @@ There are two ways to configure SuggestArr using Docker.
 1. **Configure the Docker Compose file**:
 
    ```yaml
-   version: "3.8"
-
    services:
      automation:
        image: ciuse99/SuggestArr
@@ -42,8 +40,6 @@ There are two ways to configure SuggestArr using Docker.
          MAX_SIMILAR_MOVIE: ${MAX_SIMILAR_MOVIE:-3}  # Default is 3
          MAX_SIMILAR_TV: ${MAX_SIMILAR_TV:-2}  # Default is 2
          JELLYSEER_USER: $(JELLYSEER_USER) # Default is the admin of Jellyseer
-       volumes:
-         - .:/app
        container_name: SuggestArr
        restart: always
    ```
