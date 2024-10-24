@@ -1,82 +1,50 @@
-This project uses Docker Compose for easy setup and configuration. Below is a guide on how to set up the necessary environment variables.
 
-## Environment Variables
+# SuggestArr Configuration Guide
 
-### Required:
-- `TMDB_API_KEY`: Your TMDb API key for fetching movie/TV show recommendations.
-- `JELLYFIN_API_URL`: The URL of your Jellyfin server (e.g., `http://localhost:8096`).
-- `JELLYFIN_TOKEN`: Your Jellyfin API token.
-- `JELLYSEER_API_URL`: The URL of your Jellyseer server (e.g., `http://localhost:5055`).
-- `JELLYSEER_TOKEN`: Your Jellyseer API token.
+## Introduction
+This guide will help you configure SuggestArr to work with your media server (Jellyfin or Plex) and integrate with other APIs (TMDb, Jellyseer, Overseerr). You can configure SuggestArr either via environment variables or through the web interface after starting the application.
 
-### Optional:
-- `MAX_SIMILAR_MOVIE`: (Default is 3) Maximum number of similar movies to download.
-- `MAX_SIMILAR_TV`: (Default is 2) Maximum number of similar TV shows to download.
-- `CRON_TIMES`: (Optional) Your preferred cron schedule. Default is set to run at midnight.
-- `JELLYSEER_USER`: (Optional) The ID of the Jellyseer user for request content.
+## Configuration via Web Interface
+After starting the Docker container or running the application locally, you can configure SuggestArr via the web interface.
 
-## Setting Up Environment Variables
+1. **Start the application**:
+   - If running locally:
+     ```bash
+     python app.py
+     ```
+   - If using Docker Compose:
+     ```bash
+     docker-compose up --build
+     ```
 
-You can specify these variables in a `.env` file located in the project directory or directly within the `docker-compose.yml` file. 
+2. **Access the web interface**:
+   Navigate to [http://localhost:5000](http://localhost:5000) in your browser.
 
-### Using the `.env` file
+3. **Follow the setup wizard**:
+   The setup wizard will guide you through the configuration process where you can input your TMDb API key, select your media server (Jellyfin or Plex), and provide the necessary API URLs and tokens.
 
-To create a `.env` file, place it in the root of your project directory and add the following lines:
+4. **Save the configuration**:
+   Once the setup is complete, your configuration will be saved, and SuggestArr will start fetching recommendations based on your media server's history.
 
-```dotenv
-TMDB_API_KEY=your_tmdb_api_key
-JELLYFIN_API_URL=http://your_jellyfin_url
-JELLYFIN_TOKEN=your_jellyfin_token
-JELLYSEER_API_URL=http://your_jellyseer_url
-JELLYSEER_USER=your_jellyseer_username
-JELLYSEER_PASSWORD=your_jellyseer_password
-MAX_SIMILAR_MOVIE=3 # Optional
-MAX_SIMILAR_TV=2 # Optional
-CRON_TIMES="0 0 * * *"  # Optional
-JELLYSEER_USER=1 # Optional
-```
+## Logs and Monitoring
+You can monitor the application's behavior and debug any issues by checking the logs.
 
-## Alternative Setup via Web Interface
+- **Docker Logs**: If running in Docker, use the following command to check logs:
+  ```bash
+  docker logs SuggestArr
+  ```
 
-In addition to using Docker Compose, you can configure your environment variables directly through the web interface. This method can be more user-friendly and allows for real-time changes without needing to modify files manually.
+- **Log Files**:
+  - `/var/log/cron.log`: Logs for cron jobs.
+  - `/var/log/gunicorn.log`: Logs for Gunicorn web server.
+  - `/var/log/gunicorn_error.log`: Error logs for Gunicorn.
 
-### Steps to Configure via Web Interface
+## Updating the Configuration
+You can update the configuration either by:
+1. Editing the environment variables and restarting the application, or
+2. Using the web interface to make changes, followed by a save.
 
-1. **Access the Web Interface**:
-   - Open your browser and go to `http://localhost:5000`.
+## Resetting the Configuration
+If you need to reset the configuration, you can use the "Reset Configuration" button in the web interface, or delete the configuration files and restart the application.
 
-   ![Web Interface Home](https://github.com/user-attachments/assets/77875c19-e7a5-4b22-807e-c412e950f57c)
-
-2. **Add Environment Variables**:
-   - Fill in the required fields for your API keys and any optional settings. 
-
-   ![Environment Variables Setup](https://github.com/user-attachments/assets/910566d2-43be-4107-aabb-296774d3d25f)
-
-3. **Save Changes**:
-   - After entering your variables, click the save button to apply the changes.
-
-## Obtaining API Keys
-
-### TMDb API Key
-1. Go to the [TMDb website](https://www.themoviedb.org/).
-2. Sign up for an account or log in if you already have one.
-3. Navigate to your account settings and select the "API" section.
-4. Click on "Create" to generate a new API key.
-5. Follow the instructions and accept the terms to obtain your TMDb API key.
-
-### Jellyfin API Token
-1. Log in to your Jellyfin server.
-2. Go to your user settings.
-3. Select "API Keys" and create a new key if you don’t have one.
-4. Copy the generated token, as this will be used in your configuration.
-
-### Jellyseer API Token
-1. Log in to your Jellyseer instance.
-2. Navigate to settings.
-3. Copy the API token.
-
-## Conclusion
-
-By following this guide, you can easily configure the necessary environment variables either through a `.env` file or the web interface. This flexibility allows you to manage your setup according to your preferences and requirements.
-
-Feel free to reach out for any questions or further assistance!
+For more information or troubleshooting, please visit the [GitHub repository](https://github.com/giuseppe99barchetta/SuggestArr).
