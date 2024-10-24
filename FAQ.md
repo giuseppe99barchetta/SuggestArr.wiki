@@ -1,6 +1,3 @@
-
-# Frequently Asked Questions (FAQ) - SuggestArr
-
 ## 1. What is SuggestArr?
 **SuggestArr** is a tool designed to provide content recommendations for your media server (currently for Jellyfin or Plex) based on your viewing history. It automates the process of finding new content, ensuring that you always have something to watch.
 
