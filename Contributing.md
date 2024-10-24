@@ -1,5 +1,3 @@
-# Contributing to Jellyseer Request Automation
-
 Thank you for considering contributing to this project! Here's how you can get started:
 
 ## How to Contribute:
