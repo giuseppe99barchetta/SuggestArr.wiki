@@ -1,6 +1,3 @@
-
-# SuggestArr Installation Guide
-
 ## System Requirements
 - **Python**: 3.x or **Docker**
 - **APIs**: Jellyfin or Plex, TMDb API, Jellyseer or Overseerr
