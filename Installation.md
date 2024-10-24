@@ -1,6 +1,38 @@
+
+# SuggestArr Installation Guide
+
 ## System Requirements
 - **Python**: 3.x or **Docker**
-- **APIs**: Jellyfin, TMDb API, Jellyseer
+- **APIs**: Jellyfin or Plex, TMDb API, Jellyseer or Overseerr
+
+## Docker Installation
+
+   ```yaml
+   services:
+     suggestarr:
+       image: ciuse99/SuggestArr
+       container_name: SuggestArr
+       restart: always
+       ports:
+         - "5000:5000"
+       volumes:
+         - ./config_files:/app/config/config_files
+   ```
+
+1. **Run the Docker Compose without environment variables** and configure the application via the web interface at [http://localhost:5000](http://localhost:5000).
+
+2. **Start the container**:
+
+   ```bash
+   docker-compose up --build
+   ```
+
+3. You can now configure SuggestArr via the web interface. After configuring, the application will start fetching recommendations and downloading content based on your Jellyfin or Plex history.
+
+## Additional Configuration Options
+- You can now use **Plex** as an alternative to Jellyfin. The setup flow will change based on the media server you select.
+- **Jellyseer** and **Overseerr** are supported with a unified variable set for easy management.
+- You can monitor the application's behavior via logs: `docker logs <container-name>` or directly via the logs button in the web interface.
 
 ## Local Installation
 1. **Clone the repository**:
@@ -8,49 +40,34 @@
    ```bash
    git clone https://github.com/giuseppe99barchetta/SuggestArr.git
    ```
+
 2. **Install dependencies**:
 
    ```bash
    pip install -r requirements.txt
    ```
-3. **Run the application**:  
 
-   Simply execute the following command:  
+3. **Install frontend dependencies**:
+
+   The frontend is built with Vue.js. To install the frontend dependencies:
+
+   ```bash
+   cd app/suggestarr-frontend
+   npm install
+   npm run build
+   cd ..
+   ```
+
+4. **Run the application**:  
+
+   Execute the following command to start the application:
+
    ```bash
    python app.py
    ```
 
-## Docker Installation
-There are two ways to configure SuggestArr using Docker.
-
-### Method 1: Using Environment Variables in Docker-Compose
-1. **Configure the Docker Compose file**:
-
-   ```yaml
-   services:
-     automation:
-       image: ciuse99/SuggestArr
-       environment:
-         TMDB_API_KEY: ${TMDB_API_KEY}
-         JELLYFIN_API_URL: ${JELLYFIN_API_URL}
-         JELLYFIN_TOKEN: ${JELLYFIN_TOKEN}
-         JELLYSEER_API_URL: ${JELLYSEER_API_URL}
-         JELLYSEER_USER: ${JELLYSEER_USER}
-         JELLYSEER_PASSWORD: ${JELLYSEER_PASSWORD}
-         MAX_SIMILAR_MOVIE: ${MAX_SIMILAR_MOVIE:-3}  # Default is 3
-         MAX_SIMILAR_TV: ${MAX_SIMILAR_TV:-2}  # Default is 2
-         JELLYSEER_USER: $(JELLYSEER_USER) # Default is the admin of Jellyseer
-       container_name: SuggestArr
-       restart: always
-   ```
-
-### Method 2: Using the Web Interface
-1. **Run the Docker Compose without environment variables** and configure via the web interface at [http://localhost:5000](http://localhost:5000).
-
-2. **Start the container with Docker Compose**:
+   Alternatively, if you're using a production environment with `supervisord`, you can use the supervisor configuration included in the repository to manage Gunicorn and cron jobs:
 
    ```bash
-   docker-compose up --build
+   supervisord -c /etc/supervisor/conf.d/supervisord.conf
    ```
-
-3. The application will now automatically start fetching recommendations and downloading content based on your Jellyfin watch history.
