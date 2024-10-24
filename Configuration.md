@@ -1,6 +1,3 @@
-
-# SuggestArr Configuration Guide
-
 ## Introduction
 This guide will help you configure SuggestArr to work with your media server (Jellyfin or Plex) and integrate with other APIs (TMDb, Jellyseer, Overseerr). You can configure SuggestArr either via environment variables or through the web interface after starting the application.
 
