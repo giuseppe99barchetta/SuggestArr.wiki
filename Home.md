@@ -1,5 +1,5 @@
 # Welcome to the SuggestArr Wiki
-![jellyfin github](https://github.com/user-attachments/assets/b2feeb35-9ee2-4a1a-8331-aae764f62ab2)
+![ezgif com-optimize (2)](https://github.com/user-attachments/assets/d5c48bdb-3c11-4f35-bb55-849297d521e7)
 
 This Wiki contains all the necessary documentation to help you get started with SuggestArr.
 
