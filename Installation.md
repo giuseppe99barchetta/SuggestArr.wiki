@@ -21,7 +21,7 @@
 2. **Start the container**:
 
    ```bash
-   docker-compose up --build
+   docker-compose up
    ```
 
 3. You can now configure SuggestArr via the web interface. After configuring, the application will start fetching recommendations and downloading content based on your Jellyfin or Plex history.
