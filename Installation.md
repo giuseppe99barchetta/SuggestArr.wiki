@@ -1,13 +1,13 @@
-## System Requirements
-- **Python**: 3.x or **Docker**
+## Requirements for Docker Installation
+- **Docker**
 - **APIs**: Jellyfin or Plex, TMDb API, Jellyseer or Overseerr
 
-## Docker Installation
+### 1. **Docker Compose Configuration**
 
    ```yaml
    services:
      suggestarr:
-       image: ciuse99/SuggestArr
+       image: ciuse99/SuggestArr:latest
        container_name: SuggestArr
        restart: always
        ports:
@@ -16,23 +16,30 @@
          - ./config_files:/app/config/config_files
    ```
 
-1. **Run the Docker Compose without environment variables** and configure the application via the web interface at [http://localhost:5000](http://localhost:5000).
+### 2. **Running the Docker Container**
+- Run the Docker container with the following command:
+  ```bash
+  docker-compose up
+  ```
+- Once the container is running, you can access the web interface for configuring SuggestArr at [http://localhost:5000](http://localhost:5000).
 
-2. **Start the container**:
-
-   ```bash
-   docker-compose up
-   ```
-
-3. You can now configure SuggestArr via the web interface. After configuring, the application will start fetching recommendations and downloading content based on your Jellyfin or Plex history.
+### 3. **Configure SuggestArr**
+- Use the web interface to set up your preferred media sources (Jellyfin, Plex, etc.).
+- The application will begin fetching recommendations and downloading content based on your media history.
 
 ## Additional Configuration Options
-- You can now use **Plex** as an alternative to Jellyfin. The setup flow will change based on the media server you select.
-- **Jellyseer** and **Overseerr** are supported with a unified variable set for easy management.
-- You can monitor the application's behavior via logs: `docker logs <container-name>` or directly via the logs button in the web interface.
 
+- **Jellyfin/Plex/Emby Setup**: You can choose between Jellyfin, Plex or Emby during configuration. The setup process will vary based on the chosen media server.
+- **Jellyseer and Overseerr Integration**: SuggestArr supports both of these services for a unified configuration. Ensure you input the necessary environment variables during setup.
+- **Log Monitoring**: You can check the container's logs for any issues:
+  ```bash
+  docker logs SuggestArr
+  ```
+  Or use the logs button in the web interface.
 
-# Documentation to Run the Project Without Docker
+---
+
+## Running the Project Without Docker
 
 ## Prerequisites
 - Python 3.8+ installed
@@ -59,7 +66,7 @@ pip install -r requirements.txt
 
 ### 1.3. Install frontend dependencies
 ```bash
-cd <FRONTEND_DIRECTORY>
+cd client
 npm install
 cd ..
 ```
@@ -76,7 +83,7 @@ python -m flask run --host=0.0.0.0 --port=5000
 
 ### 2.2. Start the frontend
 ```bash
-cd <FRONTEND_DIRECTORY>
+cd client
 npm run serve
 ```
 
@@ -87,13 +94,13 @@ npm run serve
 ### 3.1. Create a systemd service for Flask (Linux)
 Create a new service file in `/etc/systemd/system/`:
 ```bash
-sudo nano /etc/systemd/system/flask-api.service
+sudo nano /etc/systemd/system/suggestarr.service
 ```
 
 Add the following content to the file:
 ```ini
 [Unit]
-Description=Flask API Service
+Description=SuggestArr
 After=network.target
 
 [Service]
@@ -111,13 +118,13 @@ WantedBy=multi-user.target
 ### 3.2. Reload systemd and start the service
 ```bash
 sudo systemctl daemon-reload
-sudo systemctl start flask-api.service
-sudo systemctl enable flask-api.service
+sudo systemctl start suggestarr.service
+sudo systemctl enable suggestarr.service
 ```
 
 ### 3.3. Check the status of the service
 ```bash
-sudo systemctl status flask-api.service
+sudo systemctl status suggestarr.service
 ```
 
 ---
@@ -133,7 +140,7 @@ pip install -r requirements.txt
 
 ### 4.3. For the frontend, install the necessary Node.js packages:
 ```bash
-cd <FRONTEND_DIRECTORY>
+cd client
 npm install
 cd ..
 ```
