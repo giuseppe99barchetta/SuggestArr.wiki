@@ -2,7 +2,7 @@
 
 SuggestArr takes what you watch on **Jellyfin**, **Plex** or **Emby**, finds similar titles through TMDb (or an OpenAI-compatible LLM), and requests them through **Seer** or straight to **Radarr** and **Sonarr**. It runs in Docker with a web UI, and stores data in SQLite, PostgreSQL or MySQL.
 
-**Current release: v3.8.0** — see the [releases page](https://github.com/giuseppe99barchetta/SuggestArr/releases) for the latest version and changelog.
+See the [releases page](https://github.com/giuseppe99barchetta/SuggestArr/releases) for the latest version and changelog.
 
 This wiki is a short entry point. The documentation lives in the repository so it stays in sync with the code:
 
