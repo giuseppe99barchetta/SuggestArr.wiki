@@ -1,48 +1,33 @@
-## 1. What is SuggestArr?
-**SuggestArr** is a tool designed to provide content recommendations for your media server (currently for Jellyfin or Plex) based on your viewing history. It automates the process of finding new content, ensuring that you always have something to watch.
+# FAQ
 
-## 2. What are the system requirements?
-- **Python**: 3.x or Docker
-- APIs for Jellyfin, TMDb, and Jellyseer (or Overseerr), and optionally Plex.
+Answers come from the [Installation Guide](https://github.com/giuseppe99barchetta/SuggestArr/blob/main/docs/INSTALLATION.md); see its Troubleshooting section for more.
 
-## 3. How do I install SuggestArr?
-You can install SuggestArr either locally or using Docker. The recommended method is Docker for simplified deployment. Check the installation guide for detailed steps.
+**Which media servers are supported?**
+Plex, Jellyfin and Emby.
 
-## 4. Does SuggestArr support Plex?
-Yes, SuggestArr now supports Plex in addition to Jellyfin. You can choose your preferred media server during the setup process, and SuggestArr will fetch recommendations based on your selected service.
+**Do I need Seer?**
+No. Set **Connections → Where requests go** to **Radarr & Sonarr** (Radarr v5+, Sonarr v4+) to deliver requests directly. Auto-decline of pending requests still needs Seer.
 
-## 5. How can I manage Jellyseer and Overseerr?
-You can manage both Jellyseer and Overseerr using a unified set of environment variables (`SEER_API_URL`, `SEER_TOKEN`, `SEER_USER_NAME`). This allows seamless integration with either service.
+**SuggestArr cannot reach my media server or Seer.**
+Inside the container `localhost` is the container itself. Use the Compose service name (e.g. `http://jellyfin:8096`) or the host's LAN IP.
 
-## 6. How can I see what's happening in the background?
-You can monitor the logs to see what's happening in the background. If you are using Docker, you can use:
-```bash
-docker logs <container-name>
-```
-to check the logs. You can also view the logs from the web interface.
+**My configuration resets after an update.**
+The volume is probably wrong. The host folder must be mounted at `/app/config/config_files`.
 
-## 7. What happens if I need to reset the configuration?
-If you need to reset the configuration, there is a reset option in the web interface or you can delete the configuration files and restart the application.
+**I am logged out after every restart.**
+Make sure `config_files/secret.key` persists. If it changes, all sessions become invalid.
 
-## 8. How do I force the system to run automation tasks?
-If you need to manually trigger the automation process, you can use the "Run Now" button in the web interface, or send a POST request to the API:
-```bash
-curl -X POST http://localhost:5000/api/automation/force_run
-```
+**How do I see more logs?**
+Set **Log level** to `DEBUG` in Settings → Advanced, reproduce the issue, then set it back to `INFO`. The `LOG_LEVEL` container variable is not applied to the application logger. `app.log` is in `config_files`, and `docker logs suggestarr` works too.
 
-## 9. Where are the logs stored?
-Logs for SuggestArr, including Gunicorn and cron jobs, are stored in `/var/log/`. You can access specific logs such as:
-- `/var/log/gunicorn.log` for the application logs.
-- `/var/log/cron.log` for cron job logs.
+**My AI provider fails.**
+Check that the base URL includes `/v1` for local OpenAI-compatible providers, that the model exists (pulled, for Ollama), and that the container can reach the provider.
 
-## 10. Can I configure SuggestArr through the web interface?
-Yes, you can configure SuggestArr through the web interface. After starting the Docker container, visit [http://localhost:5000](http://localhost:5000) to configure the application.
+**How do I run behind a reverse proxy or under a subpath?**
+See [Reverse Proxy](https://github.com/giuseppe99barchetta/SuggestArr/blob/main/docs/INSTALLATION.md#reverse-proxy) (`SUBPATH`, `SUGGESTARR_ALLOWED_ORIGINS`).
 
-## 11. How do I update SuggestArr to the latest version?
-To update SuggestArr, pull the latest changes from the GitHub repository if you installed locally, or pull the latest Docker image using:
-```bash
-docker pull ciuse99/SuggestArr
-```
+**Can I use the API?**
+Yes, the stable API is under `/api/v1`, with Swagger UI at `/docs`. See the [API guide](https://github.com/giuseppe99barchetta/SuggestArr/blob/main/docs/API.md). Endpoints under `/api/*` are internal.
 
-## 12. How do I contact support or contribute to the project?
-You can raise issues or contribute to the project via the [GitHub repository](https://github.com/giuseppe99barchetta/SuggestArr). For support, please check the existing issues or create a new one if your issue is not covered.
+**Where do I ask for help?**
+[Discord](https://discord.gg/JXwFd3PnXY) or a [GitHub issue](https://github.com/giuseppe99barchetta/SuggestArr/issues).

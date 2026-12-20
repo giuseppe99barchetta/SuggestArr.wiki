@@ -1,13 +1,11 @@
-Thank you for considering contributing to this project! Here's how you can get started:
+# Contributing
 
-## How to Contribute:
-- **Report Issues**: If you find bugs or issues, please open an issue on GitHub.
-- **Suggest Features**: Have an idea for a new feature? We'd love to hear it! Open an issue with your proposal.
-- **Submit Pull Requests**: If you want to fix a bug or implement a feature, feel free to submit a pull request. Please ensure your code follows the coding standards.
-- **Improve Documentation**: You can contribute by improving this documentation or adding new sections to it.
+The full guide is [CONTRIBUTING.md](https://github.com/giuseppe99barchetta/SuggestArr/blob/main/CONTRIBUTING.md). Please also follow the [Code of Conduct](https://github.com/giuseppe99barchetta/SuggestArr/blob/main/CODE_OF_CONDUCT.md).
 
-## Guidelines:
-1. Fork the repository and create your branch from `main`.
-2. If you've added code that should be tested, add tests.
-3. Ensure the code is well-documented.
-4. Open a pull request and provide a clear explanation of the changes.
+1. Report bugs or propose features in a [GitHub issue](https://github.com/giuseppe99barchetta/SuggestArr/issues).
+2. Fork the repository and create your branch from **`nightly`**.
+3. Add tests for new code (backend: `cd api_service && python -m pytest`).
+4. Update the docs when behavior or setup changes.
+5. Open a pull request with a clear description. CI runs on PRs to `nightly` and `main`.
+
+Frontend (Vue + Tailwind): use the theme colors and shared `.ui-*` classes, and run `cd client && npm run lint:styles`. Dev image: `docker build . -f ./docker/Dockerfile --target dev --tag suggestarr:nightly`.

@@ -1,29 +1,21 @@
-## Introduction
-This guide will help you configure SuggestArr to work with your media server (Jellyfin or Plex) and integrate with other APIs (TMDb, Jellyseer, Overseerr). You can configure SuggestArr either via environment variables or through the web interface after starting the application.
+# Configuration
 
-## Configuration via Web Interface
-After starting the Docker container or running the application locally, you can configure SuggestArr via the web interface.
+Everything is configured in the web UI; the setup wizard covers the essentials on first run. Settings are saved to `config.yaml` in your `config_files` volume. The UI areas below follow the [Installation Guide](https://github.com/giuseppe99barchetta/SuggestArr/blob/main/docs/INSTALLATION.md#configuration-screenshots).
 
-1. **Access the web interface**:
-   Navigate to [http://localhost:5000](http://localhost:5000) in your browser.
+| Area | What you set |
+| --- | --- |
+| **Services** | TMDb key, optional OMDb and MDBList keys, media server (Plex, Jellyfin or Emby), Seer, and the shared Trakt / Simkl app credentials |
+| **Users / Profile** | Admins manage local accounts; each user links their own media-server account, then optionally their own Trakt and Simkl accounts |
+| **Jobs** | Automated recommendation, discover and list-import jobs: schedule (preset or cron), filters, limits, preview and run now |
+| **Database** | SQLite (default) or PostgreSQL / MySQL / MariaDB |
+| **Advanced** | AI provider, log level, caching, API timeouts, reverse-proxy subpath, registration, authentication, Cleanup Automation |
 
-2. **Follow the setup wizard**:
-   The setup wizard will guide you through the configuration process where you can input your TMDb API key, select your media server (Jellyfin or Plex), and provide the necessary API URLs and tokens.
+Where requests go (**Connections → Where requests go**): **Seer** (default), **Radarr & Sonarr**, or **Both**.
 
-3. **Save the configuration**:
-   Once the setup is complete, your configuration will be saved, and SuggestArr will start fetching recommendations based on your media server's history.
+Defaults worth keeping: authentication on, SQLite for home installs, daily or every-12-hours jobs, and dry-run before aggressive automation or Cleanup Automation.
 
-## Logs and Monitoring
-You can monitor the application's behavior and debug any issues by checking the logs.
+## More
 
-- **Docker Logs**: If running in Docker, use the following command to check logs:
-  ```bash
-  docker logs SuggestArr
-  ```
-
-- **Local logs**: You can find the logs for local installation inside the SugestArr cloned folder, in _app.log_
-
-## Resetting the Configuration
-If you need to reset the configuration, you can use the "Reset Configuration" button in the web interface, or delete the configuration files and restart the application.
-
-For more information or troubleshooting, please visit the [GitHub repository](https://github.com/giuseppe99barchetta/SuggestArr).
+- [Feature Guide](https://github.com/giuseppe99barchetta/SuggestArr/blob/main/docs/FEATURES.md): request approval, list import, Trakt, cleanup, AI recommendations and AI Search
+- [Best configuration](https://github.com/giuseppe99barchetta/SuggestArr/blob/main/docs/INSTALLATION.md#best-configuration): recommended filter values and job practices
+- [Reverse proxy](https://github.com/giuseppe99barchetta/SuggestArr/blob/main/docs/INSTALLATION.md#reverse-proxy), [authentication](https://github.com/giuseppe99barchetta/SuggestArr/blob/main/docs/INSTALLATION.md#authentication), [external database](https://github.com/giuseppe99barchetta/SuggestArr/blob/main/docs/INSTALLATION.md#external-database)

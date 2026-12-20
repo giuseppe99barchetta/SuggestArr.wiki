@@ -1,0 +1,6 @@
+- [Home](Home)
+- [Installation](Installation)
+- [Configuration](Configuration)
+- [FAQ](FAQ)
+- [Contributing](Contributing)
+- [Docs in repo](https://github.com/giuseppe99barchetta/SuggestArr/blob/main/docs/FEATURES.md)
