@@ -1,0 +1,1 @@
+SuggestArr is open source (MIT). [Report an issue](https://github.com/giuseppe99barchetta/SuggestArr/issues) · [Discord](https://discord.gg/JXwFd3PnXY) · This product uses the TMDB API but is not endorsed or certified by TMDB.
